@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diyarbakır 17 İlçe Gezi ve Lezzet Rehberi</title>
+<style>
+:root{--k:#1e1e24;--ka:#2b2b36;--r:#e63946;--g:#2a9d8f;--s:#f4a261;--m:#457b9d;--bg:#f4f1ea;--t:#222}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{background:var(--bg);color:var(--t);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,var(--k),var(--m),var(--r));color:#fff;text-align:center;padding:30px 16px 22px;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+header h1{font-size:1.95rem;margin-bottom:6px}
+header p{font-size:1rem;opacity:.92}
+nav{margin-top:16px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.nav-btn,.filtre-btn{border:0;color:#fff;padding:9px 16px;border-radius:22px;background:var(--ka);font-weight:700;cursor:pointer;transition:.25s}
+.nav-btn:hover,.nav-btn.on,.filtre-btn:hover,.filtre-btn.on{background:var(--r)}
+main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:24px 16px 46px}
+section{display:none}
+section.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:22px}
+#q{flex:1;min-width:240px;padding:11px 16px;border:2px solid var(--m);border-radius:24px;font-size:.98rem;background:#fff;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 15px rgba(0,0,0,.08);display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,.14)}
+.ch{padding:22px 16px;color:#fff;text-align:center;position:relative}
+.tag{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:12px;font-size:.75rem}
+.cb{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.cb p{font-size:.94rem;line-height:1.45;margin-bottom:6px}
+.btn{width:100%;padding:10px;border:0;border-radius:8px;background:var(--g);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:#21867a}
+.tbl-wrap{background:#fff;border-radius:14px;overflow-x:auto;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:13px 14px;border-bottom:1px solid #eceae4;text-align:left;font-size:.92rem}
+thead{background:var(--k);color:#fff}
+tbody tr:nth-child(even){background:#faf9f6}
+.box{max-width:640px;margin:0 auto;background:#fff;padding:26px;border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.box h2{margin-bottom:6px;color:var(--k)}
+.acik{color:#555;margin-bottom:18px;font-size:.94rem}
+.f{margin-bottom:14px}
+label{display:block;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.8px solid #cfd4dc;border-radius:8px;font-size:.96rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--m)}
+.ok{margin-top:14px;padding:12px;border-radius:8px;background:#e6f4f1;color:#1b6b5f;border:1px solid var(--g);display:none;font-weight:600}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:16px;z-index:999}
+.modal.on{display:flex}
+.mcard{background:#fff;max-width:540px;width:100%;border-radius:15px;overflow:hidden}
+.mh{padding:18px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:rgba(255,255,255,.25);color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.25rem;cursor:pointer}
+.mb{padding:22px;line-height:1.65}
+.mb h3{color:var(--r);margin:12px 0 6px;border-bottom:2px solid #eee;padding-bottom:3px}
+.mb ul{padding-left:20px}
+footer{background:var(--k);color:#fff;text-align:center;padding:16px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍉 Diyarbakır 17 İlçe Rehberi</h1>
+  <p>Tarihi Mekanlar, Doğal Güzellikler ve Meşhur Lokantalar</p>
+  <nav aria-label="Ana Menü">
+    <button type="button" class="nav-btn on" onclick="tab('s1',this)">İlçe Kartları</button>
+    <button type="button" class="nav-btn" onclick="tab('s2',this)">Veri Tablosu</button>
+    <button type="button" class="nav-btn" onclick="tab('s3',this)">Öneri &amp; İletişim</button>
+  </nav>
+</header>
+<main>
+  <section id="s1" class="on" aria-label="İlçe Kartları">
+    <div class="bar">
+      <input id="q" placeholder="İlçe, gezilecek yer veya yemek ara..." oninput="render()">
+      <button type="button" class="filtre-btn on" onclick="cat('Tümü',this)">Tümü (17)</button>
+      <button type="button" class="filtre-btn" onclick="cat('Merkez',this)">Merkez İlçeler</button>
+      <button type="button" class="filtre-btn" onclick="cat('Tarihi',this)">Tarihi Öne Çıkanlar</button>
+      <button type="button" class="filtre-btn" onclick="cat('Doğa',this)">Doğa &amp; Yayla</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="s2" aria-label="Veri Tablosu">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>İlçe</th><th>Kategori</th><th>Öne Çıkan Yer</th><th>Öne Çıkan Lezzet</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="s3" aria-label="Öneri Formu">
+    <div class="box">
+      <h2>Mekan &amp; Lezzet Öneri Formu</h2>
+      <p class="acik">Tüm zorunlu alanlar HTML5 doğrulaması ile kontrol edilir.</p>
+      <form id="f" novalidate>
+        <div class="f"><label for="ad">Ad Soyad *</label><input id="ad" required minlength="3" placeholder="Örn: Ahmet Yılmaz"></div>
+        <div class="f"><label for="mail">E-posta *</label><input id="mail" type="email" required placeholder="ornek@alanadi.com"></div>
+        <div class="f"><label for="ilce">İlçe *</label><select id="ilce" required><option value="">İlçe seçiniz</option></select></div>
+        <div class="f"><label for="msg">Öneriniz (Mekan / Lokanta) *</label><textarea id="msg" rows="4" required minlength="10" placeholder="En az 10 karakterlik öneri yazın..."></textarea></div>
+        <button type="submit" class="btn">Öneriyi Gönder</button>
+        <div class="ok" id="ok" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<div class="modal" id="m" onclick="if(event.target===this)closeM()" role="dialog" aria-modal="true">
+  <div class="mcard">
+    <div class="mh" id="mh"><h2 id="mt"></h2><button type="button" class="x" onclick="closeM()" aria-label="Pencereyi Kapat">×</button></div>
+    <div class="mb">
+      <p id="mo" style="font-style:italic;color:#555;margin-bottom:10px"></p>
+      <h3>Gezilecek Yerler</h3><ul id="my"></ul>
+      <h3>Meşhur Lokantalar &amp; Lezzetler</h3><ul id="ml"></ul>
+    </div>
+  </div>
+</div>
+<footer>Diyarbakır 17 İlçe Rehberi &copy; 2026</footer>
+<script>
+const D=[
+  ["Sur","Merkez","🏰","linear-gradient(135deg, #2b2b36, #e63946)","Diyarbakır'ın tarihi kalbi, UNESCO mirası surları ve kadim kültürü.",["Diyarbakır Surları ve Hevsel Bahçeleri","Ulu Cami","On Gözlü Köprü","Hasan Paşa Hanı","Dört Ayaklı Minare"],["Ciğerci Xale Meheme","Hasan Paşa Hanı Kahvaltıcıları","Sıtkı Usta Kadayıf","Meşhur Kaburgacı Selim Amca"]],
+  ["Bağlar","Merkez","🌳","linear-gradient(135deg, #2a9d8f, #264653)","Şehrin en yoğun nüfuslu merkez ilçesi, canlı çarşıları ve parkları.",["Koşuyolu Parkı","Mevlana Halit Parkı","Sentoo Caddesi Çarşıları"],["Bağlar Ciğercileri","Diyarbakır Burma Kadayıf Fırınları","Yöresel Tava ve Kebap Salonları"]],
+  ["Kayapınar","Merkez","🏙️","linear-gradient(135deg, #457b9d, #1d3557)","Modern yapılaşması, geniş bulvarları ve yeni nesil kafe/restoranlarıyla öne çıkar.",["Kent Meydanı","Park 75","Mezopotamya Bulvarı","Diyarbakır Kültür Park"],["Fırın-ci","Tarihi Hancı Restoran","Modern Et ve Ocakbaşı Mekanları"]],
+  ["Yenişehir","Merkez","🏛️","linear-gradient(135deg, #f4a261, #e76f51)","İdari merkezleri, sanat sokakları ve köklü okullarıyla şehrin buluşma noktası.",["Ofis Sanat Sokağı","Anıt Park","Atatürk Köşkü Çevresi"],["Ofis Kebap ve Ciğer Salonları","Lezzetli Lahmacun ve Pide Fırınları","Geleneksel Çay Evleri"]],
+  ["Ergani","Tarihi","⛰️","linear-gradient(135deg, #6d597a, #b56576)","İlk yerleşim yerlerinden Çayönü Höyüğü ve Makam Dağı ile tarihi bir ilçe.",["Çayönü Höyüğü","Zülküf Peygamber Makamı","Hilar Mağaraları","Meryem Ana Kilisesi"],["Ergani Kavurma Salonları","İlçe Merkezi Esnaf Lokantaları","Yöresel Keşkek ve Sac Tava"]],
+  ["Silvan","Tarihi","🌉","linear-gradient(135deg, #3a86ff, #023e8a)","Tarihi Malabadi Köprüsü ve Hasuni Mağaraları ile kültür turizminin incisi.",["Malabadi Köprüsü","Hasuni Mağaraları","Silvan Ulu Cami (Selahaddin Eyyubi)"],["Malabadi Köprüsü Kenarı Balıkçıları","Silvan Kebap ve Tandır Evleri"]],
+  ["Eğil","Tarihi","🚤","linear-gradient(135deg, #00b4d8, #0077b6)","Peygamber kabirleri, baraj gölü tekne turları ve kral mezarlarıyla eşsiz bir doğa.",["Dicle Baraj Gölü Tekne Turu","Eğil Kalesi","Asur Kral Mezarları","Peygamberler Türbesi"],["Baraj Gölü Balık Restoranları","Eğil Manzara Kahvaltı Salonları"]],
+  ["Bismil","Doğa","🌾","linear-gradient(135deg, #e9c46a, #f4a261)","Dicle Nehri kıyısında bereketli ovaları ve tarihi höyükleriyle tanınır.",["Körtiktepe Höyüğü","Dicle Nehri Kıyısı","Çeltik ve Pamuk Ovaları"],["Bismil Merkez Et Lokantaları","Köy Kahvaltısı ve Saç Kavurma Yerleri"]],
+  ["Çermik","Doğa","♨️","linear-gradient(135deg, #2a9d8f, #8ab17d)","Şifalı kaplıcaları ve doğal şelalesiyle sağlık ve doğa turizminin adresi.",["Çermik Kaplıcaları","Yabanardı (Sinek) Şelalesi","Haburman Köprüsü","Gelin Dağı"],["Kaplıca Çevresi Izgara Salonları","Çermik Biberi ile Yapılan Yöresel Tava"]],
+  ["Çüngüş","Doğa","🏞️","linear-gradient(135deg, #52b788, #1b4332)","Dağların arasındaki tarihi evleri, kanyonu ve üzüm bağlarıyla huzurlu bir ilçe.",["Çüngüş Kanyonu","Karakaya Baraj Gölü","Tarihi Taş Evler ve Eski Sokaklar"],["Kanyon Manzaralı Tesisler","Köy Ürünleri ve Ev Yemekleri"]],
+  ["Dicle","Doğa","💧","linear-gradient(135deg, #48cae4, #03045e)","Dicle Nehri'nin doğduğu yer, Kralkızı Barajı ve serin mesire alanlarıyla bilinir.",["Kralkızı Barajı","Kaya Mezarları","Dicle Kaynağı Mesire Alanı"],["Baraj Çevresi Alabalık Tesisleri","İlçe Merkezi Kebapçıları"]],
+  ["Hani","Doğa","🌲","linear-gradient(135deg, #40916c, #2d6a4f)","Aynkebir Doğal Havuzu ve tarihi medresesi ile serin bir yayla atmosferi sunar.",["Aynkebir Doğal Havuzu","Hatuniye Medresesi","Hani Şelalesi"],["Havuz Başı Kahvaltı ve Izgara","Yöresel Tava ve Kebap Salonları"]],
+  ["Hazro","Doğa","🍃","linear-gradient(135deg, #74c69d, #1b4332)","Zengin su kaynakları, yeşil doğası ve tarihi camisiyle sakin bir ilçe.",["Hazro Ulu Cami","Kevok Mağarası","Doğal Su Pınarları"],["İlçe Merkezi Esnaf Lokantaları","Yöresel Sac Kavurma"]],
+  ["Kocaköy","Tarihi","⛰️","linear-gradient(135deg, #bc6c25, #606c38)","Ambar Çayı ve dağ eteklerindeki doğal güzellikleriyle öne çıkar.",["Ambar Çayı Çevresi","Tarihi Kaya Yapıları","Kırsal Doğa Yürüyüş Rotaları"],["Kocaköy Merkez Kebap ve Pide Salonları"]],
+  ["Kulp","Doğa","🏔️","linear-gradient(135deg, #457b9d, #264653)","Sarp dağları, şelaleleri ve dünyaca ünlü ipek kozasıyla doğa harikası.",["Taşköprü ve Kulp Şelalesi","Kefrum Kalesi","İpek Üretim Atölyeleri"],["Şelale Çevresi Balık Tesisleri","Yöresel Kulp Balı ve Köy Kahvaltısı"]],
+  ["Lice","Tarihi","🕳️","linear-gradient(135deg, #8d99ae, #2b2d42)","Birkleyn Mağaraları (Dicle Tüneli) ile efsanelere konu olmuş kadim bir bölge.",["Birkleyn Mağaraları (İskender Mağarası)","Vakıf Ahmet Bey Camii","Lice Şelaleleri"],["Lice Domatesi ile Yapılan Meşhur Menemen","Merkez Esnaf Lokantaları"]],
+  ["Çınar","Tarihi","🏛️","linear-gradient(135deg, #c1121f, #780000)","Roma İmparatorluğu'nun doğu sınırı Zerzevan Kalesi ve Mithras Tapınağı'na ev sahipliği yapar.",["Zerzevan Kalesi","Mithras Tapınağı","Göksu Barajı"],["Çınar Merkez Kebap Salonları","Zerzevan Yolu Üzeri Dinlenme Tesisleri"]]
+];
+let sel="Tümü";
+const tab=(id,b)=>{document.querySelectorAll("main>section").forEach(s=>s.classList.remove("on"));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");b.classList.add("on")};
+const cat=(c,b)=>{sel=c;document.querySelectorAll(".filtre-btn").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()};
+function render(){
+  const k=q.value.toLowerCase("tr"),g=document.getElementById("grid");
+  const list=D.filter(d=>(sel==="Tümü"||d[1]===sel)&&(d[0]+d[4]+d[5].join()+d[6].join()).toLowerCase("tr").includes(k));
+  g.innerHTML=list.length?list.map(d=>`<article class="card"><div class="ch" style="background:${d[3]}"><span class="tag">${d[1]}</span><div style="font-size:2.3rem;margin-bottom:5px">${d[2]}</div><h3>${d[0]}</h3></div><div class="cb"><div><p>${d[4]}</p><p><strong>Öne Çıkan:</strong> ${d[5][0]}</p><p><strong>Lezzet:</strong> ${d[6][0]}</p></div><button type="button" class="btn" onclick="openM('${d[0]}')">Detayları Gör</button></div></article>`).join(""):`<p style="grid-column:1/-1;text-align:center;font-size:1.1rem;color:#555">Aradığınız kritere uygun ilçe bulunamadı.</p>`;
+}
+function openM(name){
+  const d=D.find(x=>x[0]===name);if(!d)return;
+  mt.textContent=`${d[2]} ${d[0]}`;mh.style.background=d[3];mo.textContent=d[4];
+  my.innerHTML=d[5].map(x=>`<li>${x}</li>`).join("");ml.innerHTML=d[6].map(x=>`<li>${x}</li>`).join("");
+  m.classList.add("on");
+}
+const closeM=()=>m.classList.remove("on");
+tbody.innerHTML=D.map((d,i)=>`<tr><td>${i+1}</td><td><strong>${d[2]} ${d[0]}</strong></td><td>${d[1]}</td><td>${d[5][0]}</td><td>${d[6][0]}</td></tr>`).join("");
+ilce.innerHTML+=D.map(d=>`<option value="${d[0]}">${d[0]}</option>`).join("");
+f.onsubmit=e=>{e.preventDefault();if(!f.checkValidity())return f.reportValidity();ok.style.display="block";ok.textContent=`Teşekkürler ${ad.value.trim()}! "${ilce.value}" için öneriniz doğrulandı ve kaydedildi.`;f.reset()};
+render();
+</script>
+</body>
+</html>
